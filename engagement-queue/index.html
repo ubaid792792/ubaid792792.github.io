@@ -17,6 +17,11 @@
     cursor:pointer; background:none; border:none; color:#8aa0b2; border-bottom:3px solid transparent; }
   .tab.active { color:#fff; border-bottom-color:var(--blue); }
   .tab .n { font-size:11px; font-weight:600; opacity:.8; margin-left:4px; }
+  .subtabs { display:flex; max-width:680px; margin:0 auto; gap:8px; padding:10px 0 12px; }
+  .subtab { padding:6px 16px; font-size:13px; font-weight:600; border-radius:999px;
+    border:1px solid #33455a; background:transparent; color:#8aa0b2; cursor:pointer; }
+  .subtab.active { background:#33455a; color:#fff; border-color:#33455a; }
+  .subtab .n { font-size:11px; font-weight:600; opacity:.85; margin-left:4px; }
   main { max-width:680px; margin:0 auto; padding:6px 14px 60px; }
   .batch-head { font-size:13px; font-weight:700; color:var(--mut); text-transform:uppercase;
     letter-spacing:.04em; margin:20px 4px 8px; }
@@ -46,6 +51,10 @@
   <div class="tabbar">
     <button class="tab active" id="tab-pending" data-view="pending">Pending<span class="n" id="n-pending"></span></button>
     <button class="tab" id="tab-completed" data-view="completed">Completed<span class="n" id="n-completed"></span></button>
+  </div>
+  <div class="subtabs" id="subtabs">
+    <button class="subtab active" id="subtab-x" data-platform="X">X<span class="n" id="n-sub-x"></span></button>
+    <button class="subtab" id="subtab-li" data-platform="LinkedIn">LinkedIn<span class="n" id="n-sub-li"></span></button>
   </div>
 </header>
 <main id="list"></main>
@@ -160,6 +169,26 @@
     <button class="btn undo" data-id="x-2127963213518266847">Undo</button>
   </div>
 </div>
+<div class="item" data-id="li-7533738377494282240" data-batch="Batch 6" data-batch-label="Batch 6 &mdash; Wed, Dec 2, 2026" data-platform="LinkedIn">
+  <div class="topic"><span class="chip chip-li">LinkedIn</span>Iftikhar Ahmad - SAOSYS Gateway: a Ring-0 payment and treasury guard API for AI agents</div>
+  <div class="reply" id="r-li-7533738377494282240">The kill-switch is the part most AI agents plus fintech demos skip, and you made it the centerpiece. One question: when an agent trips a spend boundary, does revocation hit already-initiated payouts at the rail level, or does the policy gateway enforce it and trust downstream? That gap is where most treasury guardrails leak in practice. Ring-0 thinking applied to agent payments is exactly right.</div>
+  <div class="actions">
+    <a class="btn open" href="https://www.linkedin.com/feed/update/urn:li:activity:7533738377494282240/" target="_blank" rel="noopener">Open post</a>
+    <button class="btn copy" data-target="r-li-7533738377494282240">Copy reply</button>
+    <button class="btn done" data-id="li-7533738377494282240">Completed</button>
+    <button class="btn undo" data-id="li-7533738377494282240">Undo</button>
+  </div>
+</div>
+<div class="item" data-id="li-7533738388227616769" data-batch="Batch 6" data-batch-label="Batch 6 &mdash; Wed, Dec 2, 2026" data-platform="LinkedIn">
+  <div class="topic"><span class="chip chip-li">LinkedIn</span>Shiju Chovvatta Valappil - from searching for answers to asking an agent: 3 Copilot agents for ECAD library work</div>
+  <div class="reply" id="r-li-7533738388227616769">If information is missing, the agents stop instead of guessing is the line most AI-in-engineering stories leave out; trust in a library workflow comes exactly from that guardrail. One agent per task instead of one mega-agent is the other lesson more teams need to hear. Did the peer review stay human-only, or do the agents flag the gaps they noticed while building?</div>
+  <div class="actions">
+    <a class="btn open" href="https://www.linkedin.com/feed/update/urn:li:activity:7533738388227616769/" target="_blank" rel="noopener">Open post</a>
+    <button class="btn copy" data-target="r-li-7533738388227616769">Copy reply</button>
+    <button class="btn done" data-id="li-7533738388227616769">Completed</button>
+    <button class="btn undo" data-id="li-7533738388227616769">Undo</button>
+  </div>
+</div>
 </div>
 <script>
 (function () {
@@ -168,8 +197,10 @@
   try { done = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { done = {}; }
   function save() { localStorage.setItem(KEY, JSON.stringify(done)); }
   var view = "pending";
+  var subPlatform = "X";
   var list = document.getElementById("list");
   var store = document.getElementById("store");
+  var subtabs = document.getElementById("subtabs");
 
   function render() {
     var all = Array.prototype.slice.call(store.querySelectorAll(".item"));
@@ -177,11 +208,25 @@
     all.forEach(function (el) { (done[el.getAttribute("data-id")] ? completed : pending).push(el); });
     document.getElementById("n-pending").textContent = "(" + pending.length + ")";
     document.getElementById("n-completed").textContent = "(" + completed.length + ")";
-    var shown = view === "pending" ? pending : completed;
+    var nx = 0, nli = 0;
+    pending.forEach(function (el) {
+      if (el.getAttribute("data-platform") === "X") nx++;
+      else nli++;
+    });
+    document.getElementById("n-sub-x").textContent = "(" + nx + ")";
+    document.getElementById("n-sub-li").textContent = "(" + nli + ")";
+    var shown;
+    if (view === "pending") {
+      subtabs.style.display = "";
+      shown = pending.filter(function (el) { return el.getAttribute("data-platform") === subPlatform; });
+    } else {
+      subtabs.style.display = "none";
+      shown = completed;
+    }
     list.innerHTML = "";
     if (!shown.length) {
       list.innerHTML = '<div class="empty">' +
-        (view === "pending" ? "Nothing pending right now." : "No completed items yet.") + "</div>";
+        (view === "pending" ? "Nothing pending in " + subPlatform + " right now." : "No completed items yet.") + "</div>";
       return;
     }
     var lastBatch = null;
@@ -190,7 +235,7 @@
       if (b !== lastBatch) {
         var head = document.createElement("div");
         head.className = "batch-head";
-        head.innerHTML = src.getAttribute("data-batch-label") + " (" + src.getAttribute("data-platform") + ")";
+        head.innerHTML = src.getAttribute("data-batch-label");
         list.appendChild(head);
         lastBatch = b;
       }
@@ -208,6 +253,15 @@
     t.addEventListener("click", function () {
       view = t.getAttribute("data-view");
       document.querySelectorAll(".tab").forEach(function (x) { x.classList.remove("active"); });
+      t.classList.add("active");
+      render();
+    });
+  });
+
+  document.querySelectorAll(".subtab").forEach(function (t) {
+    t.addEventListener("click", function () {
+      subPlatform = t.getAttribute("data-platform");
+      document.querySelectorAll(".subtab").forEach(function (x) { x.classList.remove("active"); });
       t.classList.add("active");
       render();
     });
