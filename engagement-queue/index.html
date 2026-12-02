@@ -161,7 +161,13 @@
   function render() {
     var all = Array.prototype.slice.call(store.querySelectorAll(".item"));
     var pending = [], completed = [];
-    all.forEach(function (el) { (done[el.getAttribute("data-id")] ? completed : pending).push(el); });
+    var nowTs = Date.now(), CUT = 48 * 60 * 60 * 1000;
+    all.forEach(function (el) {
+      var d = done[el.getAttribute("data-id")];
+      if (!d) pending.push(el);
+      else if (d === true || (nowTs - d) < CUT) completed.push(el);
+      else { if (el.parentNode) el.parentNode.removeChild(el); }
+    });
     document.getElementById("n-pending").textContent = "(" + pending.length + ")";
     document.getElementById("n-completed").textContent = "(" + completed.length + ")";
     var nx = 0, nli = 0;
@@ -235,7 +241,7 @@
       else { marks[mid] = true; t.classList.add("marked"); }
       saveMarks();
     } else if (t.classList.contains("done")) {
-      done[t.getAttribute("data-id")] = true;
+      done[t.getAttribute("data-id")] = Date.now();
       save();
       render();
     } else if (t.classList.contains("undo")) {
