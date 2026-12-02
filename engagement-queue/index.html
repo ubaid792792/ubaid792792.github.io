@@ -34,13 +34,11 @@
   .reply { font-size:15px; line-height:1.45; background:#f0f7fd; border:1px solid #d7e7f5;
     border-radius:8px; padding:10px 12px; margin-bottom:10px; white-space:pre-wrap; }
   .actions { display:flex; gap:8px; flex-wrap:wrap; }
-  .btn { appearance:none; border:1px solid var(--blue); background:#fff; color:var(--blue);
+  .btn { appearance:none; border:1px solid #cfd9e0; background:#fff; color:var(--mut);
     font-size:13px; font-weight:600; padding:7px 14px; border-radius:999px; cursor:pointer;
     text-decoration:none; display:inline-block; }
-  .btn.copy { background:var(--blue); color:#fff; }
-  .btn.done { border-color:#cfd9e0; color:var(--mut); }
-  .btn.undo { border-color:#cfd9e0; color:var(--mut); }
-  .btn.copy.copied { background:#0a7d38; border-color:#0a7d38; color:#fff; }
+  .btn.mark.marked { background:#0a7d38; border-color:#0a7d38; color:#fff; }
+  .btn.copy.copied { background:#eef2f5; border-color:#cfd9e0; color:var(--mut); }
   .empty { text-align:center; color:var(--mut); padding:50px 0; font-size:15px; }
 </style>
 </head>
@@ -64,8 +62,9 @@
   <div class="topic"><span class="chip chip-x">X</span>Rubens Soto (@rubenssoto_ai) - Amazon&#39;s open-weights Ergo model vs Opus 5.5 on coding</div>
   <div class="reply" id="r-x-2127876625194733658">Open weights changing the game for agent work. The long-horizon gap is the interesting part: short coding tasks are a solved race now, what separates models is holding context and a plan across a 30-minute run. Anyone benchmarking it on real agent workflows yet?</div>
   <div class="actions">
-    <a class="btn open" href="https://x.com/rubenssoto_ai/status/2127876625194733658" target="_blank" rel="noopener">Open post</a>
-    <button class="btn copy" data-target="r-x-2127876625194733658">Copy reply</button>
+    <button class="btn copy" data-target="r-x-2127876625194733658">Copy</button>
+    <button class="btn mark" data-id="x-2127876625194733658">Mark</button>
+    <a class="btn open" href="https://x.com/rubenssoto_ai/status/2127876625194733658" target="_blank" rel="noopener">Open Post</a>
     <button class="btn done" data-id="x-2127876625194733658">Completed</button>
     <button class="btn undo" data-id="x-2127876625194733658">Undo</button>
   </div>
@@ -75,8 +74,9 @@
   <div class="topic"><span class="chip chip-x">X</span>Carmine Paolino (@paolino) - coding agents as a framework&#39;s main user (RubyLLM 2.2 talk)</div>
   <div class="reply" id="r-x-2127876488729153809">This is the shift most teams haven&#39;t internalized yet. Designing docs and APIs for agents first changes everything: error messages, changelogs, how you name things. The agent-built-the-same-app-four-times story is a great way to prove the point.</div>
   <div class="actions">
-    <a class="btn open" href="https://x.com/paolino/status/2127876488729153809" target="_blank" rel="noopener">Open post</a>
-    <button class="btn copy" data-target="r-x-2127876488729153809">Copy reply</button>
+    <button class="btn copy" data-target="r-x-2127876488729153809">Copy</button>
+    <button class="btn mark" data-id="x-2127876488729153809">Mark</button>
+    <a class="btn open" href="https://x.com/paolino/status/2127876488729153809" target="_blank" rel="noopener">Open Post</a>
     <button class="btn done" data-id="x-2127876488729153809">Completed</button>
     <button class="btn undo" data-id="x-2127876488729153809">Undo</button>
   </div>
@@ -86,8 +86,9 @@
   <div class="topic"><span class="chip chip-x">X</span>Victor Sanh (@VictorSanh) - enterprise agents are never &#39;done&#39;</div>
   <div class="reply" id="r-x-2127903789415907390">This is the part most teams learn the hard way. An agent is never really done: tools drift, prompts rot, and every model update changes the failure modes. Serving agents in production is closer to running an ops practice than shipping a feature.</div>
   <div class="actions">
-    <a class="btn open" href="https://x.com/VictorSanh/status/2127903789415907390" target="_blank" rel="noopener">Open post</a>
-    <button class="btn copy" data-target="r-x-2127903789415907390">Copy reply</button>
+    <button class="btn copy" data-target="r-x-2127903789415907390">Copy</button>
+    <button class="btn mark" data-id="x-2127903789415907390">Mark</button>
+    <a class="btn open" href="https://x.com/VictorSanh/status/2127903789415907390" target="_blank" rel="noopener">Open Post</a>
     <button class="btn done" data-id="x-2127903789415907390">Completed</button>
     <button class="btn undo" data-id="x-2127903789415907390">Undo</button>
   </div>
@@ -97,8 +98,9 @@
   <div class="topic"><span class="chip chip-x">X</span>Turing Post (@TheTuringPost) - must-read AI papers of the week</div>
   <div class="reply" id="r-x-2127903488801923073">The coding agents are stronger visual reasoners than video models framing is a fun one. Solving vision through code instead of pixels sounds counterintuitive, but it fits what agents keep proving: iteration with tools beats raw perception. Great weekly filter.</div>
   <div class="actions">
-    <a class="btn open" href="https://x.com/TheTuringPost/status/2127903488801923073" target="_blank" rel="noopener">Open post</a>
-    <button class="btn copy" data-target="r-x-2127903488801923073">Copy reply</button>
+    <button class="btn copy" data-target="r-x-2127903488801923073">Copy</button>
+    <button class="btn mark" data-id="x-2127903488801923073">Mark</button>
+    <a class="btn open" href="https://x.com/TheTuringPost/status/2127903488801923073" target="_blank" rel="noopener">Open Post</a>
     <button class="btn done" data-id="x-2127903488801923073">Completed</button>
     <button class="btn undo" data-id="x-2127903488801923073">Undo</button>
   </div>
@@ -108,8 +110,9 @@
   <div class="topic"><span class="chip chip-x">X</span>Omar Khattab (@lateinteraction) - the no-code era was a mistake, we need better abstractions</div>
   <div class="reply" id="r-x-2127935245349442014">Agreed. Chat-only coding plateaus fast because you lose the structure. The winners will be abstractions that let you think in systems while agents handle the typing. Curious what form you think they take: specs, tests, or something entirely new?</div>
   <div class="actions">
-    <a class="btn open" href="https://x.com/lateinteraction/status/2127935245349442014" target="_blank" rel="noopener">Open post</a>
-    <button class="btn copy" data-target="r-x-2127935245349442014">Copy reply</button>
+    <button class="btn copy" data-target="r-x-2127935245349442014">Copy</button>
+    <button class="btn mark" data-id="x-2127935245349442014">Mark</button>
+    <a class="btn open" href="https://x.com/lateinteraction/status/2127935245349442014" target="_blank" rel="noopener">Open Post</a>
     <button class="btn done" data-id="x-2127935245349442014">Completed</button>
     <button class="btn undo" data-id="x-2127935245349442014">Undo</button>
   </div>
@@ -119,8 +122,9 @@
   <div class="topic"><span class="chip chip-li">LinkedIn</span>Shiju Chovvatta Valappil - from searching for answers to asking an agent: 3 Copilot agents for ECAD library work</div>
   <div class="reply" id="r-li-7533738388227616769">If information is missing, the agents stop instead of guessing is the line most AI-in-engineering stories leave out; trust in a library workflow comes exactly from that guardrail. One agent per task instead of one mega-agent is the other lesson more teams need to hear. Did the peer review stay human-only, or do the agents flag the gaps they noticed while building?</div>
   <div class="actions">
-    <a class="btn open" href="https://www.linkedin.com/feed/update/urn:li:activity:7533738388227616769/" target="_blank" rel="noopener">Open post</a>
-    <button class="btn copy" data-target="r-li-7533738388227616769">Copy reply</button>
+    <button class="btn copy" data-target="r-li-7533738388227616769">Copy</button>
+    <button class="btn mark" data-id="li-7533738388227616769">Mark</button>
+    <a class="btn open" href="https://www.linkedin.com/feed/update/urn:li:activity:7533738388227616769/" target="_blank" rel="noopener">Open Post</a>
     <button class="btn done" data-id="li-7533738388227616769">Completed</button>
     <button class="btn undo" data-id="li-7533738388227616769">Undo</button>
   </div>
@@ -130,8 +134,9 @@
   <div class="topic"><span class="chip chip-x">X</span>The Hacker News (@TheHackersNews) - Web 4.0: your next browser could be a messenger for AI agents that browse, negotiate and pay</div>
   <div class="reply" id="r-x-2128026259372552207">Browser-as-messenger is where agentic browsing ends up, but the blocker is trust, not tech. Delegation tokens, spend caps and a human approval gate for payments decide whether people hand agents real purchasing power or keep them in demo mode.</div>
   <div class="actions">
-    <a class="btn open" href="https://x.com/TheHackersNews/status/2128026259372552207" target="_blank" rel="noopener">Open post</a>
-    <button class="btn copy" data-target="r-x-2128026259372552207">Copy reply</button>
+    <button class="btn copy" data-target="r-x-2128026259372552207">Copy</button>
+    <button class="btn mark" data-id="x-2128026259372552207">Mark</button>
+    <a class="btn open" href="https://x.com/TheHackersNews/status/2128026259372552207" target="_blank" rel="noopener">Open Post</a>
     <button class="btn done" data-id="x-2128026259372552207">Completed</button>
     <button class="btn undo" data-id="x-2128026259372552207">Undo</button>
   </div>
@@ -140,9 +145,13 @@
 <script>
 (function () {
   var KEY = "wajo-eng-queue-done-v1";
+  var KEY_MARK = "wajo-eng-queue-mark-v1";
   var done = {};
+  var marks = {};
   try { done = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { done = {}; }
+  try { marks = JSON.parse(localStorage.getItem(KEY_MARK) || "{}"); } catch (e) { marks = {}; }
   function save() { localStorage.setItem(KEY, JSON.stringify(done)); }
+  function saveMarks() { localStorage.setItem(KEY_MARK, JSON.stringify(marks)); }
   var view = "pending";
   var subPlatform = "X";
   var list = document.getElementById("list");
@@ -190,6 +199,9 @@
     });
     list.querySelectorAll(".btn.done").forEach(function (b) { b.style.display = ""; });
     list.querySelectorAll(".btn.undo").forEach(function (b) { b.style.display = "none"; });
+    list.querySelectorAll(".btn.mark").forEach(function (b) {
+      b.classList.toggle("marked", !!marks[b.getAttribute("data-id")]);
+    });
     if (view === "completed") {
       list.querySelectorAll(".btn.done").forEach(function (b) { b.style.display = "none"; });
       list.querySelectorAll(".btn.undo").forEach(function (b) { b.style.display = ""; });
@@ -217,7 +229,12 @@
   document.addEventListener("click", function (e) {
     var t = e.target.closest ? e.target.closest(".btn") : null;
     if (!t) return;
-    if (t.classList.contains("done")) {
+    if (t.classList.contains("mark")) {
+      var mid = t.getAttribute("data-id");
+      if (marks[mid]) { delete marks[mid]; t.classList.remove("marked"); }
+      else { marks[mid] = true; t.classList.add("marked"); }
+      saveMarks();
+    } else if (t.classList.contains("done")) {
       done[t.getAttribute("data-id")] = true;
       save();
       render();
@@ -231,7 +248,7 @@
       var finish = function () {
         t.textContent = "Copied";
         t.classList.add("copied");
-        setTimeout(function () { t.textContent = "Copy reply"; t.classList.remove("copied"); }, 1500);
+        setTimeout(function () { t.textContent = "Copy"; t.classList.remove("copied"); }, 1500);
       };
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(finish, function () { fallbackCopy(text, finish); });
