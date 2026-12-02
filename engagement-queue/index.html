@@ -5,20 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Engagement Queue</title>
 <style>
-  :root { --blue:#1d9bf0; --bg:#f4f6f8; --card:#fff; --ink:#0f1419; --mut:#536471; }
+  :root { --blue:#1d9bf0; --li:#0a66c2; --bg:#f4f6f8; --card:#fff; --ink:#0f1419; --mut:#536471; }
   * { box-sizing:border-box; }
   body { margin:0; background:var(--bg); color:var(--ink);
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
-  header { background:var(--ink); color:#fff; padding:16px 20px; position:sticky; top:0; z-index:5; }
+  header { background:var(--ink); color:#fff; padding:14px 20px 0; }
   header h1 { margin:0; font-size:18px; }
-  header .sub { font-size:12px; color:#9db3c6; margin-top:2px; }
-  header .count { font-size:13px; margin-top:6px; color:var(--blue); font-weight:600; }
-  main { max-width:680px; margin:0 auto; padding:14px 14px 60px; }
+  header .sub { font-size:12px; color:#9db3c6; margin-top:2px; padding-bottom:10px; }
+  .tabbar { display:flex; max-width:680px; margin:0 auto; }
+  .tab { flex:1; padding:10px 4px 12px; text-align:center; font-size:14px; font-weight:600;
+    cursor:pointer; background:none; border:none; color:#8aa0b2; border-bottom:3px solid transparent; }
+  .tab.active { color:#fff; border-bottom-color:var(--blue); }
+  .tab .n { font-size:11px; font-weight:600; opacity:.8; margin-left:4px; }
+  main { max-width:680px; margin:0 auto; padding:6px 14px 60px; }
   .batch-head { font-size:13px; font-weight:700; color:var(--mut); text-transform:uppercase;
-    letter-spacing:.04em; margin:22px 4px 8px; }
+    letter-spacing:.04em; margin:20px 4px 8px; }
   .item { background:var(--card); border:1px solid #e3e8ee; border-radius:12px;
     padding:14px 16px; margin:10px 0; }
   .topic { font-size:14px; font-weight:600; margin-bottom:8px; }
+  .chip { font-size:11px; font-weight:700; padding:2px 9px; border-radius:999px; margin-right:8px; }
+  .chip-x { background:#e8f3fd; color:var(--blue); }
+  .chip-li { background:#e7eff8; color:var(--li); }
   .reply { font-size:15px; line-height:1.45; background:#f0f7fd; border:1px solid #d7e7f5;
     border-radius:8px; padding:10px 12px; margin-bottom:10px; white-space:pre-wrap; }
   .actions { display:flex; gap:8px; flex-wrap:wrap; }
@@ -27,165 +34,211 @@
     text-decoration:none; display:inline-block; }
   .btn.copy { background:var(--blue); color:#fff; }
   .btn.done { border-color:#cfd9e0; color:var(--mut); }
+  .btn.undo { border-color:#cfd9e0; color:var(--mut); }
   .btn.copy.copied { background:#0a7d38; border-color:#0a7d38; color:#fff; }
-  footer { max-width:680px; margin:0 auto; padding:0 14px 40px; text-align:center; }
-  footer a { color:var(--mut); font-size:12px; }
-  .empty { text-align:center; color:var(--mut); padding:40px 0; font-size:15px; }
+  .empty { text-align:center; color:var(--mut); padding:50px 0; font-size:15px; }
 </style>
 </head>
 <body>
 <header>
   <h1>Engagement Queue</h1>
   <div class="sub">LinkedIn / X &middot; updated by Fo every 2 hours</div>
-  <div class="count" id="count"></div>
+  <div class="tabbar">
+    <button class="tab active" id="tab-pending" data-view="pending">Pending<span class="n" id="n-pending"></span></button>
+    <button class="tab" id="tab-completed" data-view="completed">Completed<span class="n" id="n-completed"></span></button>
+  </div>
 </header>
-<main id="queue">
-<div class="batch-head">Batch 2 &mdash; Wed, Dec 2, 2026 (X)</div>
-<div class="item" data-id="x-2127876625194733658">
-  <div class="topic">Rubens Soto (@rubenssoto_ai) - Amazon&#39;s open-weights Ergo model vs Opus 5.5 on coding</div>
+<main id="list"></main>
+<div id="store" style="display:none">
+<div class="item" data-id="x-2127876625194733658" data-batch="Batch 2" data-batch-label="Batch 2 &mdash; Wed, Dec 2, 2026" data-platform="X">
+  <div class="topic"><span class="chip chip-x">X</span>Rubens Soto (@rubenssoto_ai) - Amazon&#39;s open-weights Ergo model vs Opus 5.5 on coding</div>
   <div class="reply" id="r-x-2127876625194733658">Open weights changing the game for agent work. The long-horizon gap is the interesting part: short coding tasks are a solved race now, what separates models is holding context and a plan across a 30-minute run. Anyone benchmarking it on real agent workflows yet?</div>
   <div class="actions">
     <a class="btn open" href="https://x.com/rubenssoto_ai/status/2127876625194733658" target="_blank" rel="noopener">Open post</a>
     <button class="btn copy" data-target="r-x-2127876625194733658">Copy reply</button>
     <button class="btn done" data-id="x-2127876625194733658">Completed</button>
+    <button class="btn undo" data-id="x-2127876625194733658">Undo</button>
   </div>
 </div>
-<div class="item" data-id="x-2127877028552794444">
-  <div class="topic">Vida Vidyangi Patil (@Vidyangi520) - AWS: AI agents are the new cloud customers</div>
+<div class="item" data-id="x-2127877028552794444" data-batch="Batch 2" data-batch-label="Batch 2 &mdash; Wed, Dec 2, 2026" data-platform="X">
+  <div class="topic"><span class="chip chip-x">X</span>Vida Vidyangi Patil (@Vidyangi520) - AWS: AI agents are the new cloud customers</div>
   <div class="reply" id="r-x-2127877028552794444">Agents as customers is the framing more people need to hear. The moat point matters most: when everyone rents the same models, the winners own the data and the workflow, not the plumbing. Startups re-architecting around this now will move fast.</div>
   <div class="actions">
     <a class="btn open" href="https://x.com/Vidyangi520/status/2127877028552794444" target="_blank" rel="noopener">Open post</a>
     <button class="btn copy" data-target="r-x-2127877028552794444">Copy reply</button>
     <button class="btn done" data-id="x-2127877028552794444">Completed</button>
+    <button class="btn undo" data-id="x-2127877028552794444">Undo</button>
   </div>
 </div>
-<div class="item" data-id="x-2127876488729153809">
-  <div class="topic">Carmine Paolino (@paolino) - coding agents as a framework&#39;s main user (RubyLLM 2.2 talk)</div>
+<div class="item" data-id="x-2127876488729153809" data-batch="Batch 2" data-batch-label="Batch 2 &mdash; Wed, Dec 2, 2026" data-platform="X">
+  <div class="topic"><span class="chip chip-x">X</span>Carmine Paolino (@paolino) - coding agents as a framework&#39;s main user (RubyLLM 2.2 talk)</div>
   <div class="reply" id="r-x-2127876488729153809">This is the shift most teams haven&#39;t internalized yet. Designing docs and APIs for agents first changes everything: error messages, changelogs, how you name things. The agent-built-the-same-app-four-times story is a great way to prove the point.</div>
   <div class="actions">
     <a class="btn open" href="https://x.com/paolino/status/2127876488729153809" target="_blank" rel="noopener">Open post</a>
     <button class="btn copy" data-target="r-x-2127876488729153809">Copy reply</button>
     <button class="btn done" data-id="x-2127876488729153809">Completed</button>
+    <button class="btn undo" data-id="x-2127876488729153809">Undo</button>
   </div>
 </div>
-<div class="batch-head">Batch 3 &mdash; Wed, Dec 2, 2026 (X)</div>
-<div class="item" data-id="x-2127903789415907390">
-  <div class="topic">Victor Sanh (@VictorSanh) - enterprise agents are never &#39;done&#39;</div>
+<div class="item" data-id="x-2127903789415907390" data-batch="Batch 3" data-batch-label="Batch 3 &mdash; Wed, Dec 2, 2026" data-platform="X">
+  <div class="topic"><span class="chip chip-x">X</span>Victor Sanh (@VictorSanh) - enterprise agents are never &#39;done&#39;</div>
   <div class="reply" id="r-x-2127903789415907390">This is the part most teams learn the hard way. An agent is never really done: tools drift, prompts rot, and every model update changes the failure modes. Serving agents in production is closer to running an ops practice than shipping a feature.</div>
   <div class="actions">
     <a class="btn open" href="https://x.com/VictorSanh/status/2127903789415907390" target="_blank" rel="noopener">Open post</a>
     <button class="btn copy" data-target="r-x-2127903789415907390">Copy reply</button>
     <button class="btn done" data-id="x-2127903789415907390">Completed</button>
+    <button class="btn undo" data-id="x-2127903789415907390">Undo</button>
   </div>
 </div>
-<div class="item" data-id="x-2127903488801923073">
-  <div class="topic">Turing Post (@TheTuringPost) - must-read AI papers of the week</div>
+<div class="item" data-id="x-2127903488801923073" data-batch="Batch 3" data-batch-label="Batch 3 &mdash; Wed, Dec 2, 2026" data-platform="X">
+  <div class="topic"><span class="chip chip-x">X</span>Turing Post (@TheTuringPost) - must-read AI papers of the week</div>
   <div class="reply" id="r-x-2127903488801923073">The coding agents are stronger visual reasoners than video models framing is a fun one. Solving vision through code instead of pixels sounds counterintuitive, but it fits what agents keep proving: iteration with tools beats raw perception. Great weekly filter.</div>
   <div class="actions">
     <a class="btn open" href="https://x.com/TheTuringPost/status/2127903488801923073" target="_blank" rel="noopener">Open post</a>
     <button class="btn copy" data-target="r-x-2127903488801923073">Copy reply</button>
     <button class="btn done" data-id="x-2127903488801923073">Completed</button>
+    <button class="btn undo" data-id="x-2127903488801923073">Undo</button>
   </div>
 </div>
-<div class="item" data-id="x-2127903707266482575">
-  <div class="topic">SingjuPost (@SingjuPost) - AWS re:Invent 2026: agents, Ergo pricing, IAM for Agents</div>
+<div class="item" data-id="x-2127903707266482575" data-batch="Batch 3" data-batch-label="Batch 3 &mdash; Wed, Dec 2, 2026" data-platform="X">
+  <div class="topic"><span class="chip chip-x">X</span>SingjuPost (@SingjuPost) - AWS re:Invent 2026: agents, Ergo pricing, IAM for Agents</div>
   <div class="reply" id="r-x-2127903707266482575">IAM for Agents is the sleeper here. Agents calling each other&#39;s APIs at cloud scale only works if identity and guardrails are native, and AWS is saying out loud that agent traffic is now the workload to design for. That Ergo pricing is aggressive too.</div>
   <div class="actions">
     <a class="btn open" href="https://x.com/SingjuPost/status/2127903707266482575" target="_blank" rel="noopener">Open post</a>
     <button class="btn copy" data-target="r-x-2127903707266482575">Copy reply</button>
     <button class="btn done" data-id="x-2127903707266482575">Completed</button>
+    <button class="btn undo" data-id="x-2127903707266482575">Undo</button>
   </div>
 </div>
-<div class="batch-head">Batch 4 &mdash; Wed, Dec 2, 2026 (X)</div>
-<div class="item" data-id="x-2127935245349442014">
-  <div class="topic">Omar Khattab (@lateinteraction) - the no-code era was a mistake, we need better abstractions</div>
+<div class="item" data-id="x-2127935245349442014" data-batch="Batch 4" data-batch-label="Batch 4 &mdash; Wed, Dec 2, 2026" data-platform="X">
+  <div class="topic"><span class="chip chip-x">X</span>Omar Khattab (@lateinteraction) - the no-code era was a mistake, we need better abstractions</div>
   <div class="reply" id="r-x-2127935245349442014">Agreed. Chat-only coding plateaus fast because you lose the structure. The winners will be abstractions that let you think in systems while agents handle the typing. Curious what form you think they take: specs, tests, or something entirely new?</div>
   <div class="actions">
     <a class="btn open" href="https://x.com/lateinteraction/status/2127935245349442014" target="_blank" rel="noopener">Open post</a>
     <button class="btn copy" data-target="r-x-2127935245349442014">Copy reply</button>
     <button class="btn done" data-id="x-2127935245349442014">Completed</button>
+    <button class="btn undo" data-id="x-2127935245349442014">Undo</button>
   </div>
 </div>
-<div class="item" data-id="x-2127934323131330676">
-  <div class="topic">Christian Ulstrup (@curious_vii) - custom agent harnesses lose to the first-party tools people already use</div>
+<div class="item" data-id="x-2127934323131330676" data-batch="Batch 4" data-batch-label="Batch 4 &mdash; Wed, Dec 2, 2026" data-platform="X">
+  <div class="topic"><span class="chip chip-x">X</span>Christian Ulstrup (@curious_vii) - custom agent harnesses lose to the first-party tools people already use</div>
   <div class="reply" id="r-x-2127934323131330676">Seen this pattern everywhere. The custom harness always loses to the tool people already live in. Winning move is meeting teams where they work instead of rebuilding it, then automating the boring parts around the edges.</div>
   <div class="actions">
     <a class="btn open" href="https://x.com/curious_vii/status/2127934323131330676" target="_blank" rel="noopener">Open post</a>
     <button class="btn copy" data-target="r-x-2127934323131330676">Copy reply</button>
     <button class="btn done" data-id="x-2127934323131330676">Completed</button>
+    <button class="btn undo" data-id="x-2127934323131330676">Undo</button>
   </div>
 </div>
-<div class="batch-head">Batch 5 &mdash; Wed, Dec 2, 2026 (X)</div>
-<div class="item" data-id="x-2127963074921746839">
-  <div class="topic">BuildByOne (@infinityideayes) - Google Workspace adds AI agent protections: agent badge plus approval gates for outbound email</div>
+<div class="item" data-id="x-2127963074921746839" data-batch="Batch 5" data-batch-label="Batch 5 &mdash; Wed, Dec 2, 2026" data-platform="X">
+  <div class="topic"><span class="chip chip-x">X</span>BuildByOne (@infinityideayes) - Google Workspace adds AI agent protections: agent badge plus approval gates for outbound email</div>
   <div class="reply" id="r-x-2127963074921746839">Agent permissions with approval gates is the right default. Most teams will learn the hard way that an agent with free email access is a liability. The badge matters too, people deserve to know when they are talking to a bot.</div>
   <div class="actions">
     <a class="btn open" href="https://x.com/infinityideayes/status/2127963074921746839" target="_blank" rel="noopener">Open post</a>
     <button class="btn copy" data-target="r-x-2127963074921746839">Copy reply</button>
     <button class="btn done" data-id="x-2127963074921746839">Completed</button>
+    <button class="btn undo" data-id="x-2127963074921746839">Undo</button>
   </div>
 </div>
-<div class="item" data-id="x-2127962763729514821">
-  <div class="topic">kanchan (@ikanchan722) - Google Antigravity going mobile: monitor agent progress and approve actions from your phone</div>
+<div class="item" data-id="x-2127962763729514821" data-batch="Batch 5" data-batch-label="Batch 5 &mdash; Wed, Dec 2, 2026" data-platform="X">
+  <div class="topic"><span class="chip chip-x">X</span>kanchan (@ikanchan722) - Google Antigravity going mobile: monitor agent progress and approve actions from your phone</div>
   <div class="reply" id="r-x-2127962763729514821">Approving agent actions from your phone is the unlock most people sleep on. Agents keep working while you move, you stay the checkpoint. That is how busy operators will actually adopt this.</div>
   <div class="actions">
     <a class="btn open" href="https://x.com/ikanchan722/status/2127962763729514821" target="_blank" rel="noopener">Open post</a>
     <button class="btn copy" data-target="r-x-2127962763729514821">Copy reply</button>
     <button class="btn done" data-id="x-2127962763729514821">Completed</button>
+    <button class="btn undo" data-id="x-2127962763729514821">Undo</button>
   </div>
 </div>
-<div class="item" data-id="x-2127963213518266847">
-  <div class="topic">KnowMe (@_Kn0wMe_) - websites starting to block AI agents and what that costs both sides</div>
+<div class="item" data-id="x-2127963213518266847" data-batch="Batch 5" data-batch-label="Batch 5 &mdash; Wed, Dec 2, 2026" data-platform="X">
+  <div class="topic"><span class="chip chip-x">X</span>KnowMe (@_Kn0wMe_) - websites starting to block AI agents and what that costs both sides</div>
   <div class="reply" id="r-x-2127963213518266847">This tension defines the next web era. Sites blocking agents protect their funnel but lose the agentic traffic that converts. Verified agent identity and clear agent policies will beat blanket blocks.</div>
   <div class="actions">
     <a class="btn open" href="https://x.com/_Kn0wMe_/status/2127963213518266847" target="_blank" rel="noopener">Open post</a>
     <button class="btn copy" data-target="r-x-2127963213518266847">Copy reply</button>
     <button class="btn done" data-id="x-2127963213518266847">Completed</button>
+    <button class="btn undo" data-id="x-2127963213518266847">Undo</button>
   </div>
 </div>
-</main>
-<footer><a href="#" id="restore">Show completed items</a></footer>
+</div>
 <script>
 (function () {
   var KEY = "wajo-eng-queue-done-v1";
   var done = {};
   try { done = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { done = {}; }
   function save() { localStorage.setItem(KEY, JSON.stringify(done)); }
-  function apply() {
-    var items = document.querySelectorAll(".item");
-    var pending = 0;
-    items.forEach(function (el) {
-      var id = el.getAttribute("data-id");
-      var isDone = !!done[id];
-      el.style.display = isDone ? "none" : "";
-      if (!isDone) pending++;
+  var view = "pending";
+  var list = document.getElementById("list");
+  var store = document.getElementById("store");
+
+  function render() {
+    var all = Array.prototype.slice.call(store.querySelectorAll(".item"));
+    var pending = [], completed = [];
+    all.forEach(function (el) { (done[el.getAttribute("data-id")] ? completed : pending).push(el); });
+    document.getElementById("n-pending").textContent = "(" + pending.length + ")";
+    document.getElementById("n-completed").textContent = "(" + completed.length + ")";
+    var shown = view === "pending" ? pending : completed;
+    list.innerHTML = "";
+    if (!shown.length) {
+      list.innerHTML = '<div class="empty">' +
+        (view === "pending" ? "Nothing pending right now." : "No completed items yet.") + "</div>";
+      return;
+    }
+    var lastBatch = null;
+    shown.forEach(function (src) {
+      var b = src.getAttribute("data-batch");
+      if (b !== lastBatch) {
+        var head = document.createElement("div");
+        head.className = "batch-head";
+        head.innerHTML = src.getAttribute("data-batch-label") + " (" + src.getAttribute("data-platform") + ")";
+        list.appendChild(head);
+        lastBatch = b;
+      }
+      list.appendChild(src.cloneNode(true));
     });
-    document.getElementById("count").textContent =
-      pending + (pending === 1 ? " item" : " items") + " pending";
-    var any = document.querySelectorAll(".item").length > pending;
-    document.getElementById("restore").style.display = any ? "" : "none";
+    list.querySelectorAll(".btn.done").forEach(function (b) { b.style.display = ""; });
+    list.querySelectorAll(".btn.undo").forEach(function (b) { b.style.display = "none"; });
+    if (view === "completed") {
+      list.querySelectorAll(".btn.done").forEach(function (b) { b.style.display = "none"; });
+      list.querySelectorAll(".btn.undo").forEach(function (b) { b.style.display = ""; });
+    }
   }
-  document.querySelectorAll(".btn.done").forEach(function (b) {
-    b.addEventListener("click", function () {
-      done[b.getAttribute("data-id")] = true;
-      save();
-      apply();
+
+  document.querySelectorAll(".tab").forEach(function (t) {
+    t.addEventListener("click", function () {
+      view = t.getAttribute("data-view");
+      document.querySelectorAll(".tab").forEach(function (x) { x.classList.remove("active"); });
+      t.classList.add("active");
+      render();
     });
   });
-  document.querySelectorAll(".btn.copy").forEach(function (b) {
-    b.addEventListener("click", function () {
-      var text = document.getElementById(b.getAttribute("data-target")).textContent.trim();
+
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest ? e.target.closest(".btn") : null;
+    if (!t) return;
+    if (t.classList.contains("done")) {
+      done[t.getAttribute("data-id")] = true;
+      save();
+      render();
+    } else if (t.classList.contains("undo")) {
+      delete done[t.getAttribute("data-id")];
+      save();
+      render();
+    } else if (t.classList.contains("copy")) {
+      var card = t.closest(".item");
+      var text = card.querySelector(".reply").textContent.trim();
       var finish = function () {
-        b.textContent = "Copied";
-        b.classList.add("copied");
-        setTimeout(function () { b.textContent = "Copy reply"; b.classList.remove("copied"); }, 1500);
+        t.textContent = "Copied";
+        t.classList.add("copied");
+        setTimeout(function () { t.textContent = "Copy reply"; t.classList.remove("copied"); }, 1500);
       };
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(finish, function () { fallback(text, finish); });
-      } else { fallback(text, finish); }
-    });
+        navigator.clipboard.writeText(text).then(finish, function () { fallbackCopy(text, finish); });
+      } else { fallbackCopy(text, finish); }
+    }
   });
-  function fallback(text, finish) {
+
+  function fallbackCopy(text, finish) {
     var ta = document.createElement("textarea");
     ta.value = text;
     document.body.appendChild(ta);
@@ -193,13 +246,8 @@
     try { document.execCommand("copy"); finish(); } catch (e) {}
     document.body.removeChild(ta);
   }
-  document.getElementById("restore").addEventListener("click", function (e) {
-    e.preventDefault();
-    done = {};
-    save();
-    apply();
-  });
-  apply();
+
+  render();
 })();
 </script>
 </body>
