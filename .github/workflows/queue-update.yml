@@ -1,0 +1,37 @@
+name: Queue update
+on:
+  push:
+    paths:
+      - 'engagement-queue/batch-*.json'
+permissions:
+  contents: write
+concurrency:
+  group: queue-update
+  cancel-in-progress: false
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    env:
+      QUEUE_FILE: engagement-queue/index.html
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Heal page if truncated
+        run: |
+          if ! grep -q '</script>' "$QUEUE_FILE"; then
+            git cat-file -p 0960db62cbed039fed6d91a61cfcfc64626f29f8 > "$QUEUE_FILE"
+          fi
+      - name: Apply queued batches
+        run: python3 engagement-queue/apply_batch.py
+      - name: Commit and push
+        run: |
+          git config user.name "Fo"
+          git config user.email "fo@wajo.ai"
+          git add "$QUEUE_FILE"
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "Apply engagement queue batch"
+            git push
+          fi
