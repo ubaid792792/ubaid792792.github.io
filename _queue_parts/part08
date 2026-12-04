@@ -11,7 +11,6 @@
 
 
 
-
 <div class="item" data-id="x-2128629295744418166" data-batch="Batch 25" data-batch-label="Batch 25 &mdash; Fri, Dec 4, 2026" data-platform="X">
   <div class="topic"><span class="chip chip-x">X</span>Bill Gates clip via Chief Nerd (@TheChiefNerd), 928.2K followers &mdash; "Bill Gates says it's 'inevitable' that banking systems and critical infrastructure get attacked using AI": video clip of Gates on AI-driven attacks hitting banks, hospitals and critical infrastructure, and the case for preparedness. Posted 4:15 AM PKT (~20 minutes ago); 3,821 views, 3 replies.</div>
   <div class="reply" id="r-x-2128629295744418166">The attack surface changed: agents act with real credentials and pick their own next steps, so perimeter rules miss them. Per-action zero trust, tight scopes and an audit trail on every agent step are the floor. Preparedness decides the damage.</div>
