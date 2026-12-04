@@ -1,0 +1,50 @@
+name: Assemble engagement queue page
+
+on: push
+
+concurrency:
+  group: assemble-queue
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Assemble engagement-queue/index.html from parts
+        env:
+          BEFORE: ${{ github.event.before }}
+          HEAD: ${{ github.sha }}
+        run: |
+          set -e
+          if [ -n "$BEFORE" ]; then
+            CHANGED=$(git diff --name-only "$BEFORE" "$HEAD" 2>/dev/null || echo "_queue_parts/READY")
+          else
+            CHANGED="_queue_parts/READY"
+          fi
+          echo "Changed files: $CHANGED"
+          case "$CHANGED" in
+            *_queue_parts/READY*) ;;
+            *) echo "READY not touched; nothing to assemble"; exit 0;;
+          esac
+          ok=1
+          for i in 01 02 03 04 05 06 07 08; do
+            if [ ! -s "_queue_parts/part$i" ]; then echo "part$i missing or empty"; ok=0; fi
+          done
+          if [ "$ok" != "1" ]; then echo "Parts incomplete; skipping"; exit 0; fi
+          cat _queue_parts/part01 _queue_parts/part02 _queue_parts/part03 _queue_parts/part04 \
+            _queue_parts/part05 _queue_parts/part06 _queue_parts/part07 _queue_parts/part08 \
+            > engagement-queue/index.html
+          echo "Assembled bytes: $(wc -c < engagement-queue/index.html)"
+          echo "Assembled sha256: $(sha256sum engagement-queue/index.html | cut -d' ' -f1)"
+          if git diff --quiet engagement-queue/index.html; then echo "No change"; exit 0; fi
+          git config user.name "queue-assembler"
+          git config user.email "actions@users.noreply.github.com"
+          git add engagement-queue/index.html
+          git commit -m "Assemble engagement queue page from parts"
+          git push
