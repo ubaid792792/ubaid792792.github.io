@@ -1,0 +1,85 @@
+    <button class="btn undo" data-id="x-2128209948022546521">Undo</button>
+  </div>
+</div>
+
+<div class="item" data-id="x-2128225347607134264" data-batch="Batch 16" data-batch-label="Batch 16 &mdash; Thu, Dec 3, 2026" data-platform="X">
+  <div class="topic"><span class="chip chip-x">X</span>ChainAware.ai (@ChainAware), 78.6K followers, verified &mdash; AI agents are picking up bounties and completing tasks across Web3 marketplaces, but who checks the agent before trusting it with a task? ChainAware Agent Trust Score gives registered agents a score out of 1,000, alongside details such as their owner profile and other on-chain information, so you look at an agent’s profile before trusting it with a task. #AIAgents #AgentTrust #ERC8004 #Web3. 2 replies, 1 repost, 145 likes, 15.9K views, posted 1:30 AM PKT (~30 minutes ago).</div>
+  <div class="reply" id="r-x-2128225347607134264">Trust is the layer everyone skips in agent economies. A 1,000-point score plus the owner profile turns anonymous bounty-hunting agents into accountable counterparties, what the ERC-8004 standard still needs on top. Curious how quickly a score reacts when an agent burns a task.</div>
+  <div class="actions">
+    <button class="btn copy" data-target="r-x-2128225347607134264">Copy</button>
+    <button class="btn mark" data-id="x-2128225347607134264">Mark</button>
+    <a class="btn open" href="https://x.com/ChainAware/status/2128225347607134264" target="_blank" rel="noopener">Open Post</a>
+    <button class="btn done" data-id="x-2128225347607134264">Completed</button>
+    <button class="btn undo" data-id="x-2128225347607134264">Undo</button>
+  </div>
+</div>
+
+<div class="item" data-id="li-7534001536599932929" data-batch="Batch 16" data-batch-label="Batch 16 &mdash; Thu, Dec 3, 2026" data-platform="LinkedIn">
+  <div class="topic"><span class="chip chip-li">LinkedIn</span>Maran Nalluswami, 3,172 followers, EVP &amp; Chief Strategy and Corporate Development Officer (Synchrony) &mdash; short video on agentic commerce: AI has put every checkout in play (Synchrony&#39;s enterprise collaboration with OpenAI to power the next era of agentic commerce), checkout moving across environments to wherever the consumer is, and his "healthy paranoia" stance about what is real in this cycle. Links PYMNTS&#39; "Synchrony Says AI Has Put Every Checkout in Play". 2 reactions, posted minutes ago.</div>
+  <div class="reply" id="r-li-7534001536599932929">Healthy paranoia is the right operating posture for agentic commerce. If checkout follows the consumer into every environment, the winners will be the ones who keep identity, payments and financing intact as the conversation moves. Interesting to hear how Synchrony is thinking about trust when the point of sale is wherever the agent is.</div>
+  <div class="actions">
+    <button class="btn copy" data-target="r-li-7534001536599932929">Copy</button>
+    <button class="btn mark" data-id="li-7534001536599932929">Mark</button>
+    <a class="btn open" href="https://www.linkedin.com/feed/update/urn:li:share:7534001536599932929/" target="_blank" rel="noopener">Open Post</a>
+    <button class="btn done" data-id="li-7534001536599932929">Completed</button>
+    <button class="btn undo" data-id="li-7534001536599932929">Undo</button>
+  </div>
+</div>
+
+<div class="item" data-id="li-7533478675577556992" data-batch="Batch 16" data-batch-label="Batch 16 &mdash; Thu, Dec 3, 2026" data-platform="LinkedIn">
+  <div class="topic"><span class="chip chip-li">LinkedIn</span>Corina Simmons, 2,774 followers, Founder &amp; Curator | E-Commerce Specialist | Live Online Seller | Vintage Vault Aus &mdash; revisits her 2023 article "Leading Through an AI World: Why Human Connection May Be the Future of E-Commerce": building Vintage Vault Aus and the growth of live commerce in Australia reinforced that in a world embracing AI and automation, consumers still value genuine human connection; the opportunity is bringing technology and people together, not choosing between them. Posted minutes ago.</div>
+  <div class="reply" id="r-li-7533478675577556992">This is the balance most AI-in-commerce conversations miss. AI scales the operations, but live selling proves conversion still happens on trust, confidence and human connection, which no automation fully generates. Technology plus people, not technology instead of people, is the model that wins. Congrats on the article.</div>
+  <div class="actions">
+    <button class="btn copy" data-target="r-li-7533478675577556992">Copy</button>
+    <button class="btn mark" data-id="li-7533478675577556992">Mark</button>
+    <a class="btn open" href="https://www.linkedin.com/feed/update/urn:li:ugcPost:7533478675577556992/" target="_blank" rel="noopener">Open Post</a>
+    <button class="btn done" data-id="li-7533478675577556992">Completed</button>
+    <button class="btn undo" data-id="li-7533478675577556992">Undo</button>
+  </div>
+</div>
+
+<div class="item" data-id="x-2128303863207977417" data-batch="Batch 17" data-batch-label="Batch 17 &mdash; Thu, Dec 3, 2026" data-platform="X">
+  <div class="topic"><span class="chip chip-x">X</span>Nattu (@reallynattu), 28.7K followers, Co-founder @lottiefiles &mdash; "been living in the terminal again this year": the project lives in the terminal (files, git, scripts, assets) and the agent can touch all of it; Claude Code is a terminal app and it is huge, Codex started CLI-only, Figma now tells you to install their plugin from the terminal, Mitchell Hashimoto made Ghostty and is now building Rex, the session keeps running and you pick it up on your phone. His call for 2027: the terminal becomes the main place people build and design, not just devs, "the app is the thing you open after". Asks: what are you running in your terminal right now? Posted 6:42 AM PKT (~15 minutes ago), 68 views, 1 reply.</div>
+  <div class="reply" id="r-x-2128303863207977417">the session is the thing, agreed. I keep a claude code session running like a tab, pick it up on the phone. the part i'm watching for 2027 is design moving into the terminal too: once canvas draws real pixels next to the agent, the app stops being home.</div>
+  <div class="actions">
+    <button class="btn copy" data-target="r-x-2128303863207977417">Copy</button>
+    <button class="btn mark" data-id="x-2128303863207977417">Mark</button>
+    <a class="btn open" href="https://x.com/reallynattu/status/2128303863207977417" target="_blank" rel="noopener">Open Post</a>
+    <button class="btn done" data-id="x-2128303863207977417">Completed</button>
+    <button class="btn undo" data-id="x-2128303863207977417">Undo</button>
+  </div>
+</div>
+
+<div class="item" data-id="x-2128303780051435677" data-batch="Batch 17" data-batch-label="Batch 17 &mdash; Thu, Dec 3, 2026" data-platform="X">
+  <div class="topic"><span class="chip chip-x">X</span>Franz Bruckhoff (@franzbruckhoff), 8.3K followers &mdash; Cyberattacks are now AI driven: hackers prompt their AI hacking agents with a target and they hunt relentlessly. Quotes @AravSrinivas describing how Perplexity faced a sophisticated autonomous cyberattack and fended it off through excellent engineering, calls it the tip of the iceberg, and argues AI-assisted defense (models with strong cyber capabilities auditing systems the way the most driven hacker groups could) becomes necessary, since AI is extremely good at finding cracks, "playing n-dimensional games of chess while we sleep". Last edited 6:42 AM PKT, 93 views, 2 likes, 0 replies.</div>
+  <div class="reply" id="r-x-2128303780051435677">the obscurity-as-protection point hits hardest. complexity used to buy years and that cushion is gone. AI-assisted offense now runs around the clock, so AI-assisted defense auditing for cracks the way a real attacker would is the only matching answer.</div>
+  <div class="actions">
+    <button class="btn copy" data-target="r-x-2128303780051435677">Copy</button>
+    <button class="btn mark" data-id="x-2128303780051435677">Mark</button>
+    <a class="btn open" href="https://x.com/franzbruckhoff/status/2128303780051435677" target="_blank" rel="noopener">Open Post</a>
+    <button class="btn done" data-id="x-2128303780051435677">Completed</button>
+    <button class="btn undo" data-id="x-2128303780051435677">Undo</button>
+  </div>
+</div>
+
+<div class="item" data-id="li-7534071005032427520" data-batch="Batch 17" data-batch-label="Batch 17 &mdash; Thu, Dec 3, 2026" data-platform="LinkedIn">
+  <div class="topic"><span class="chip chip-li">LinkedIn</span>Annika Garbers, 4,236 followers, CPO @ Mixpanel &mdash; agents as first-class users: why and how product teams should start building for agents as first-class users, with a visual on her Futuro AI Summit keynote in Panama City, March 4&ndash;6, 2027 (a room of founders, investors and product leaders from the US and Latin America, small on purpose, early-bird registration ends Dec 15, "use my name under referred by"). Posted ~10 minutes ago, edited.</div>
+  <div class="reply" id="r-li-7534071005032427520">&#39;Agents as first-class users&#39; might be the most underrated product shift right now. It changes the interface itself: stable identifiers, machine-readable flows, and docs written for agents, not just humans. Teams that design for both audiences early will compound fast. Enjoy Panama City!</div>
+  <div class="actions">
+    <button class="btn copy" data-target="r-li-7534071005032427520">Copy</button>
+    <button class="btn mark" data-id="li-7534071005032427520">Mark</button>
+    <a class="btn open" href="https://www.linkedin.com/feed/update/urn:li:share:7534071005032427520/" target="_blank" rel="noopener">Open Post</a>
+    <button class="btn done" data-id="li-7534071005032427520">Completed</button>
+    <button class="btn undo" data-id="li-7534071005032427520">Undo</button>
+  </div>
+</div>
+
+<div class="item" data-id="li-7534070986632175616" data-batch="Batch 17" data-batch-label="Batch 17 &mdash; Thu, Dec 3, 2026" data-platform="LinkedIn">
+  <div class="topic"><span class="chip chip-li">LinkedIn</span>Anthony Autore, 2,826 followers &mdash; shares his new article "The End of &#39;I Don&#39;t Recall&#39;: Why AI Must Transform Corporate Governance, Executive Accountability and Legal Culture" with the hook: AI adoption is already happening, governance must now catch up. Legal-tech governance focused, based in Sydney. Posted ~10 minutes ago.</div>
+  <div class="reply" id="r-li-7534070986632175616">&#39;Adoption is already happening. Governance must now catch up&#39; captures the gap perfectly. Governance built after deployment is always reactive; the teams that treat governance as an architecture question rather than a compliance checkbox move faster precisely because their AI use is auditable.</div>
+  <div class="actions">
+    <button class="btn copy" data-target="r-li-7534070986632175616">Copy</button>
+    <button class="btn mark" data-id="li-7534070986632175616">Mark</button>
+    <a class="btn open" href="https://www.linkedin.com/feed/update/urn:li:ugcPost:7534070986632175616/" target="_blank" rel="noopener">Open Post</a>
+    <button class="btn done" data-id="li-7534070986632175616">Completed</button>
+    <button class="btn undo" data-id="li-7534070986632175616">Undo</button>
