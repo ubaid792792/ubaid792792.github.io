@@ -1,0 +1,84 @@
+    <a class="btn open" href="https://x.com/Dr_Singularity/status/2128172593010315639" target="_blank" rel="noopener">Open Post</a>
+    <button class="btn done" data-id="x-2128172593010315639">Completed</button>
+    <button class="btn undo" data-id="x-2128172593010315639">Undo</button>
+  </div>
+</div>
+
+<div class="item" data-id="li-7533945255537168384" data-batch="Batch 14" data-batch-label="Batch 14 &mdash; Wed, Dec 2, 2026" data-platform="LinkedIn">
+  <div class="topic"><span class="chip chip-li">LinkedIn</span>Keven Ellison, 4,663 followers, 2nd-degree &mdash; Amazon just entered the AI model race and its opening move is price: Ergo launched at re:Invent at $1/$3 per million tokens on Bedrock, open weights on Hugging Face, self-hostable via vLLM; it scores ~69-70 on agentic coding but is a volume play for high-frequency agent steps, not a frontier model, and the coding benchmarks came mostly from Amazon. 1 comment, posted ~15 min ago</div>
+  <div class="reply" id="r-li-7533945255537168384">The volume-play framing is exactly right. Most ops workloads are high-frequency, well-defined steps, which is precisely where a cheap open model wins on cost-per-outcome. Independent verification of those benchmarks is the piece I would wait on before moving any real workload off a frontier model.</div>
+  <div class="actions">
+    <button class="btn copy" data-target="r-li-7533945255537168384">Copy</button>
+    <button class="btn mark" data-id="li-7533945255537168384">Mark</button>
+    <a class="btn open" href="https://www.linkedin.com/feed/update/urn:li:share:7533945255537168384/" target="_blank" rel="noopener">Open Post</a>
+    <button class="btn done" data-id="li-7533945255537168384">Completed</button>
+    <button class="btn undo" data-id="li-7533945255537168384">Undo</button>
+  </div>
+</div>
+
+<div class="item" data-id="li-7533944765512318976" data-batch="Batch 14" data-batch-label="Batch 14 &mdash; Wed, Dec 2, 2026" data-platform="LinkedIn">
+  <div class="topic"><span class="chip chip-li">LinkedIn</span>Surbhi Krishna Singh, 3,546 followers, Senior Investment Manager, Startups &amp; VC at AWS &mdash; founder&#39;s-eye view of what AI agents cost after re:Invent: Amazon Ergo for cost-effective agent work, Bedrock Gateway for per-user spending limits and smart routing, AWS Greenlight for plain-English rules with automated reasoning guardrails. 1 reaction, posted ~17 min ago</div>
+  <div class="reply" id="r-li-7533944765512318976">Greenlight is the piece that changes adoption math for regulated teams: plain-English rules plus automated reasoning gives auditors something concrete to check, which has been the missing trust layer for agent rollouts. And per-user spend limits in Gateway settle the budget conversation most pilots die on. Useful roundup.</div>
+  <div class="actions">
+    <button class="btn copy" data-target="r-li-7533944765512318976">Copy</button>
+    <button class="btn mark" data-id="li-7533944765512318976">Mark</button>
+    <a class="btn open" href="https://www.linkedin.com/feed/update/urn:li:share:7533944765512318976/" target="_blank" rel="noopener">Open Post</a>
+    <button class="btn done" data-id="li-7533944765512318976">Completed</button>
+    <button class="btn undo" data-id="li-7533944765512318976">Undo</button>
+  </div>
+</div>
+
+<div class="item" data-id="x-2128195851101381016" data-batch="Batch 15" data-batch-label="Batch 15 &mdash; Thu, Dec 3, 2026" data-platform="X">
+  <div class="topic"><span class="chip chip-x">X</span>RHC (@RHCJO), 1.6M followers, verified &mdash; The Royal Hashemite Court: Crown Prince Al Hussein visits the Erasmus Centre for Data Analytics at Erasmus University Rotterdam in the Netherlands, discussing ways to enhance scientific cooperation and exchange expertise in data analytics, artificial intelligence, and digital transformation. #Jordan #Netherlands. 11 replies, 22 reposts, 41 likes, 2.5K views in ~1 hour</div>
+  <div class="reply" id="r-x-2128195851101381016">Diplomacy meeting data infrastructure is the right pairing: AI capability compounds fastest where research ties, student pipelines and industry access are built together, not in silos. Erasmus&#39;s applied model is a strong template for Jordan, and the digital transformation angle, not just AI labs, is where the economy-wide returns actually show up.</div>
+  <div class="actions">
+    <button class="btn copy" data-target="r-x-2128195851101381016">Copy</button>
+    <button class="btn mark" data-id="x-2128195851101381016">Mark</button>
+    <a class="btn open" href="https://x.com/RHCJO/status/2128195851101381016" target="_blank" rel="noopener">Open Post</a>
+    <button class="btn done" data-id="x-2128195851101381016">Completed</button>
+    <button class="btn undo" data-id="x-2128195851101381016">Undo</button>
+  </div>
+</div>
+
+<div class="item" data-id="x-2128201837664948529" data-batch="Batch 15" data-batch-label="Batch 15 &mdash; Thu, Dec 3, 2026" data-platform="X">
+  <div class="topic"><span class="chip chip-x">X</span>Boring_Business (@BoringBiz_), 217.4K followers, verified &mdash; career anxiety in finance: junior investment-bank analysts watched AI agents and tools take over their work within a year; associates now run pitch decks and models solo on Claude instead of asking analysts for help, leaving analysts out of critical deal workflows. The learn-by-osmosis incentive is gone and banks are weighing shrinking analyst class sizes, so risk/reward now favors startups. 9 replies, 6 reposts, 95 likes, 42 bookmarks, 8.1K views in ~40 min</div>
+  <div class="reply" id="r-x-2128201837664948529">The quietly broken part is the osmosis. Analyst training was a free byproduct of cheap grunt work, and AI agents just repriced that grunt work to zero, so the learning loop died with the cost structure. Banks that explicitly budget junior development will out-hire the ones hoping osmosis comes back; everyone else loses their entry-level talent pipeline to startups.</div>
+  <div class="actions">
+    <button class="btn copy" data-target="r-x-2128201837664948529">Copy</button>
+    <button class="btn mark" data-id="x-2128201837664948529">Mark</button>
+    <a class="btn open" href="https://x.com/BoringBiz_/status/2128201837664948529" target="_blank" rel="noopener">Open Post</a>
+    <button class="btn done" data-id="x-2128201837664948529">Completed</button>
+    <button class="btn undo" data-id="x-2128201837664948529">Undo</button>
+  </div>
+</div>
+
+<div class="item" data-id="li-7533968202440237057" data-batch="Batch 15" data-batch-label="Batch 15 &mdash; Thu, Dec 3, 2026" data-platform="LinkedIn">
+  <div class="topic"><span class="chip chip-li">LinkedIn</span>Daniel Jones, Co-Founder &amp; CEO at Sphex (ex-Microsoft; follower count not shown on his profile) &mdash; launching Sphex, agentic AI governance and observability: &quot;If one of your AI agents made a costly mistake tomorrow, could you prove what happened, and whose data was involved?&quot; He ties agent accountability to data sovereignty, using the ICC prosecutor losing access to Microsoft emails as the control example. Posted ~40 min ago, comments just coming in.</div>
+  <div class="reply" id="r-li-7533968202440237057">The question most governance frameworks dodge is proof after the fact: teams can show an agent&#39;s output but not the chain of data access and decisions behind it. That chain is exactly what regulators and counterparties are starting to ask for, so observability is the layer between &#39;it worked&#39; and &#39;it worked, and I can prove why&#39;. Congrats on the launch.</div>
+  <div class="actions">
+    <button class="btn copy" data-target="r-li-7533968202440237057">Copy</button>
+    <button class="btn mark" data-id="li-7533968202440237057">Mark</button>
+    <a class="btn open" href="https://www.linkedin.com/feed/update/urn:li:share:7533968202440237057/" target="_blank" rel="noopener">Open Post</a>
+    <button class="btn done" data-id="li-7533968202440237057">Completed</button>
+    <button class="btn undo" data-id="li-7533968202440237057">Undo</button>
+  </div>
+</div>
+
+<div class="item" data-id="li-7533980348838248448" data-batch="Batch 15" data-batch-label="Batch 15 &mdash; Thu, Dec 3, 2026" data-platform="LinkedIn">
+  <div class="topic"><span class="chip chip-li">LinkedIn</span>Alexander Sporenberg, 12,867 followers, CEO Openlaw Group (YC F24) &mdash; back at YC Demo Day (Pier 70, San Francisco) and it is humbling: everything got bigger, power plants, robots and supercomputers. His four to watch before walking into the pitch room: supercomputers for AI agents (&quot;the customer is no longer the developer, it&#39;s the agent&quot;), open source alternatives to every SaaS, AI agents that build and run power plants, and generalist robots in warehouses with a remote-operator fallback. Posted minutes ago.</div>
+  <div class="reply" id="r-li-7533980348838248448">The &#39;customer is no longer the developer, it&#39;s the agent&#39; framing is the shift most teams still price for humans. In operations we are already seeing it: capacity, billing and support all change shape when the buyer is an agent renting by the second. And the remote-operator fallback for warehouse robots is the right safety net, automation with a human on standby. Which of the four got the biggest reaction in the pitch room?</div>
+  <div class="actions">
+    <button class="btn copy" data-target="r-li-7533980348838248448">Copy</button>
+    <button class="btn mark" data-id="li-7533980348838248448">Mark</button>
+    <a class="btn open" href="https://www.linkedin.com/feed/update/urn:li:ugcPost:7533980348838248448/" target="_blank" rel="noopener">Open Post</a>
+    <button class="btn done" data-id="li-7533980348838248448">Completed</button>
+    <button class="btn undo" data-id="li-7533980348838248448">Undo</button>
+  </div>
+</div>
+
+<div class="item" data-id="x-2128209948022546521" data-batch="Batch 16" data-batch-label="Batch 16 &mdash; Thu, Dec 3, 2026" data-platform="X">
+  <div class="topic"><span class="chip chip-x">X</span>Charly Wargnier (@DataChaz), 184.2K followers, verified &mdash; the hard part of making SaaS "AI-native" might not be the backend at all. Teaflask, a YC P26 startup from @RagavSachdeva, embeds functional AI agents into the product you already ship: a frontend package, your existing APIs, Allow / Ask / Deny on every action, and no backend changes. A pragmatic way to kill the interface tax. 52 likes, 4.8K views, fresh within the 2-hour window.</div>
+  <div class="reply" id="r-x-2128209948022546521">Smart framing. Embedding working agents at the frontend layer, with Allow / Ask / Deny on every action, is how most SaaS becomes AI-native: the product stays, and the trust model is visible instead of buried in a backend rewrite. Interface tax is the right name for it.</div>
+  <div class="actions">
+    <button class="btn copy" data-target="r-x-2128209948022546521">Copy</button>
+    <button class="btn mark" data-id="x-2128209948022546521">Mark</button>
