@@ -1,0 +1,100 @@
+  </div>
+</div>
+
+
+
+<div class="item" data-id="x-2128529192338039249" data-batch="Batch 22" data-batch-label="Batch 22 &mdash; Thu, Dec 3, 2026" data-platform="X">
+  <div class="topic"><span class="chip chip-x">X</span>Evan (@StockMKTNewz), 1.1M followers &mdash; "Amazon could win even if the AI infrastructure boom slows down": Chris Camillo on why he stays bullish on $AMZN &mdash; Amazon and Google fund their own data centers from earnings, the chip business, cloud and the Anthropic stake give multiple ways to win from AI, and logistics scale makes Amazon a clearest beneficiary of the AI productivity wave. Posted 9:38 PM PKT (~1 hour ago); 19.7K views, 7 replies, 70 likes.</div>
+  <div class="reply" id="r-x-2128529192338039249">The self-funded capex point is the real one. Amazon and Google can keep building through a slowdown out of earnings while credit-funded players pause, and chips, the Anthropic stake and logistics scale give Amazon more than one way to win from AI.</div>
+  <div class="actions">
+    <button class="btn copy" data-target="r-x-2128529192338039249">Copy</button>
+    <button class="btn mark" data-id="x-2128529192338039249">Mark</button>
+    <a class="btn open" href="https://x.com/StockMKTNewz/status/2128529192338039249" target="_blank" rel="noopener">Open Post</a>
+    <button class="btn done" data-id="x-2128529192338039249">Completed</button>
+    <button class="btn undo" data-id="x-2128529192338039249">Undo</button>
+  </div>
+</div>
+
+<div class="item" data-id="x-2128534830266683423" data-batch="Batch 22" data-batch-label="Batch 22 &mdash; Thu, Dec 3, 2026" data-platform="X">
+  <div class="topic"><span class="chip chip-x">X</span>Dan Vega (@therealdanvega), 26.8K followers, Spring Developer Advocate &mdash; Spring AI Agent just dropped for Java: Agent&lt;I, O&gt; typed input and output, graph-based composition, durable execution, A2A interoperability, virtual threads for streaming; he asks what people are building first. Posted 10:00 PM PKT (moments ago); 1,024 views, 2 replies, 49 likes.</div>
+  <div class="reply" id="r-x-2128534830266683423">Typed agents are the underrated part: most agent stacks catch their shape bugs at runtime, while Agent&lt;I, O&gt; moves that failure class to compile time, which matters once agents run unattended. Does the graph ship with evals for edge conditions?</div>
+  <div class="actions">
+    <button class="btn copy" data-target="r-x-2128534830266683423">Copy</button>
+    <button class="btn mark" data-id="x-2128534830266683423">Mark</button>
+    <a class="btn open" href="https://x.com/therealdanvega/status/2128534830266683423" target="_blank" rel="noopener">Open Post</a>
+    <button class="btn done" data-id="x-2128534830266683423">Completed</button>
+    <button class="btn undo" data-id="x-2128534830266683423">Undo</button>
+  </div>
+</div>
+
+<div class="item" data-id="li-7534277633346445312" data-batch="Batch 22" data-batch-label="Batch 22 &mdash; Thu, Dec 3, 2026" data-platform="LinkedIn">
+  <div class="topic"><span class="chip chip-li">LinkedIn</span>Ahmad Bukhari, 3,125 followers, AI GTM Engineer at Searchable &mdash; "Selling AI visibility audits? Stop building them by hand": a browser AI agent picks up a clinic's audit form within 15 minutes, researches the business and its competitors, sets up Searchable tracking (brand, competitors, 20 prompts), runs the questions real patients ask ChatGPT, Gemini, Perplexity and Google AI, and writes a plain-English report with a gap list; his whole job is one sentence in Slack. Posted ~10:00 PM PKT; video post.</div>
+  <div class="reply" id="r-li-7534277633346445312">The 15-minute pickup is the part most AI automation stories skip: the trigger has to be reliable before any of the workflow matters. Turning a raw audit form into a plain-English gap report is a tight loop, and keeping the whole job down to one Slack line is the right constraint to design around. When a competitor claim can&#39;t be verified, does the agent flag it in the report or does a human review before it ships?</div>
+  <div class="actions">
+    <button class="btn copy" data-target="r-li-7534277633346445312">Copy</button>
+    <button class="btn mark" data-id="li-7534277633346445312">Mark</button>
+    <a class="btn open" href="https://www.linkedin.com/feed/update/urn:li:activity:7534277633346445312/" target="_blank" rel="noopener">Open Post</a>
+    <button class="btn done" data-id="li-7534277633346445312">Completed</button>
+    <button class="btn undo" data-id="li-7534277633346445312">Undo</button>
+  </div>
+</div>
+
+
+
+<div class="item" data-id="x-2128500598031139023" data-batch="Batch 21" data-batch-label="Batch 21 &mdash; Thu, Dec 3, 2026" data-platform="X">
+  <div class="topic"><span class="chip chip-x">X</span>LingoAI, 419.2K followers &mdash; resharing CEO Una Wang on Holon: most platforms build AI agents to scrape your data for themselves; Holon builds the opposite paradigm, users continuously log their life signals (health, knowledge, career, consumption) into a personal ontology with consent-based enterprise access. Posted ~7:44 PM PKT (~54 minutes ago).</div>
+  <div class="reply" id="r-x-2128500598031139023">The hard part is trust: an agent is only as good as the context it can see. A personal ontology the user owns, with consent-based access, beats scraped guesses. Curious how consent and revocation get handled as the graph grows.</div>
+  <div class="actions">
+    <button class="btn copy" data-target="r-x-2128500598031139023">Copy</button>
+    <button class="btn mark" data-id="x-2128500598031139023">Mark</button>
+    <a class="btn open" href="https://x.com/LingoAITech/status/2128500598031139023" target="_blank" rel="noopener">Open Post</a>
+    <button class="btn done" data-id="x-2128500598031139023">Completed</button>
+    <button class="btn undo" data-id="x-2128500598031139023">Undo</button>
+  </div>
+</div>
+
+<div class="item" data-id="x-2128496108926112183" data-batch="Batch 21" data-batch-label="Batch 21 &mdash; Thu, Dec 3, 2026" data-platform="X">
+  <div class="topic"><span class="chip chip-x">X</span>Nova, 21.5K followers &mdash; on TermiX&rsquo;s new x402 API Marketplace on BNB Chain: agents call APIs and pay per call in stablecoins, no separate account or API key; 4,500+ listed services across security, DeFi and content; flags that reliability of failed payments and refunds is the real test. Posted ~7:26 PM PKT (~72 minutes ago).</div>
+  <div class="reply" id="r-x-2128496108926112183">Solid breakdown. Removing signup and API-key friction is the easy half; the test is failure paths. If x402 handles retries, failed payments and refunds cleanly, agents can rely on it. Otherwise devs wrap it in the same glue code it was meant to replace.</div>
+  <div class="actions">
+    <button class="btn copy" data-target="r-x-2128496108926112183">Copy</button>
+    <button class="btn mark" data-id="x-2128496108926112183">Mark</button>
+    <a class="btn open" href="https://x.com/0x0Nova/status/2128496108926112183" target="_blank" rel="noopener">Open Post</a>
+    <button class="btn done" data-id="x-2128496108926112183">Completed</button>
+    <button class="btn undo" data-id="x-2128496108926112183">Undo</button>
+  </div>
+</div>
+
+<div class="item" data-id="li-7534259828236640257" data-batch="Batch 21" data-batch-label="Batch 21 &mdash; Thu, Dec 3, 2026" data-platform="LinkedIn">
+  <div class="topic"><span class="chip chip-li">LinkedIn</span>Sacumen (company page), 20K followers &mdash; &ldquo;AI Agents act. AOV proves it.&rdquo; AWS re:Invent piece on Agent Outcome Validation across Bedrock AgentCore, Gemini, Microsoft, Claude and OpenAI, arguing agents need verified outcomes not just orchestration. Posted ~7:30 PM PKT (~1 hour ago).</div>
+  <div class="reply" id="r-li-7534259828236640257">AOV is the right lens. Most agent programs measure activity, not outcomes, so governance stays per-agent and blind to drift. Validating results across Bedrock AgentCore, Gemini, Claude and OpenAI in one framework is what turns pilots into deployments worth trusting.</div>
+  <div class="actions">
+    <button class="btn copy" data-target="r-li-7534259828236640257">Copy</button>
+    <button class="btn mark" data-id="li-7534259828236640257">Mark</button>
+    <a class="btn open" href="https://www.linkedin.com/feed/update/urn:li:activity:7534259828236640257/" target="_blank" rel="noopener">Open Post</a>
+    <button class="btn done" data-id="li-7534259828236640257">Completed</button>
+    <button class="btn undo" data-id="li-7534259828236640257">Undo</button>
+  </div>
+</div>
+
+<div class="item" data-id="li-7534276415005917185" data-batch="Batch 21" data-batch-label="Batch 21 &mdash; Thu, Dec 3, 2026" data-platform="LinkedIn">
+  <div class="topic"><span class="chip chip-li">LinkedIn</span>Stan Altshuller, 5,033 followers &mdash; welcoming Exabel: their Knowledge Graph for analysts and AI agents now live on Exabel&rsquo;s investment platform, giving teams connected context and agent-ready structure. Posted ~8:20 PM PKT (~18 minutes ago, edited 9m).</div>
+  <div class="reply" id="r-li-7534276415005917185">Welcome aboard. The knowledge graph angle is what separates this from another analytics layer: analysts get connected context, and agents get structure they can actually query against. The live joins will be the interesting part to watch.</div>
+  <div class="actions">
+    <button class="btn copy" data-target="r-li-7534276415005917185">Copy</button>
+    <button class="btn mark" data-id="li-7534276415005917185">Mark</button>
+    <a class="btn open" href="https://www.linkedin.com/feed/update/urn:li:share:7534276415005917185/" target="_blank" rel="noopener">Open Post</a>
+    <button class="btn done" data-id="li-7534276415005917185">Completed</button>
+    <button class="btn undo" data-id="li-7534276415005917185">Undo</button>
+  </div>
+</div>
+
+
+
+<div class="item" data-id="li-7534245898445590532" data-batch="Batch 20" data-batch-label="Batch 20 &mdash; Thu, Dec 3, 2026" data-platform="LinkedIn">
+  <div class="topic"><span class="chip chip-li">LinkedIn</span>Ollie Stevenson, 12.5K followers — video on Malt’s new AI Agent Search: projects stall because teams lack the time to write comprehensive briefs, the agent asks targeted follow-up questions to pin down exact requirements, then suitable independent specialists appear in real time alongside a structured brief; over 1,000,000 vetted specialists with rapid matching across Europe. Posted ~6:13 PM PKT (~25 minutes ago).</div>
+  <div class="reply" id="r-li-7534245898445590532">The gap between knowing the commercial outcome and writing the brief that gets you there is where projects quietly lose weeks. Letting the agent ask the follow-up questions before matching specialists is the right order. Curious how it handles ambiguous asks where the client has not pinned down scope yet.</div>
+  <div class="actions">
+    <button class="btn copy" data-target="r-li-7534245898445590532">Copy</button>
+    <button class="btn mark" data-id="li-7534245898445590532">Mark</button>
+    <a class="btn open" href="https://www.linkedin.com/feed/update/urn:li:activity:7534245898445590532/" target="_blank" rel="noopener">Open Post</a>
