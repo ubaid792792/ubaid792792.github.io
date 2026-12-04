@@ -1,3 +1,5 @@
+    <a class="btn open" href="https://x.com/DataChaz/status/2128209948022546521" target="_blank" rel="noopener">Open Post</a>
+    <button class="btn done" data-id="x-2128209948022546521">Completed</button>
     <button class="btn undo" data-id="x-2128209948022546521">Undo</button>
   </div>
 </div>
