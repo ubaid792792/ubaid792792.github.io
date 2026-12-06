@@ -1,0 +1,31 @@
+name: Fix queue page 46
+on:
+  push:
+    paths:
+      - 'engagement-queue/fix-46.marker'
+permissions:
+  contents: write
+concurrency:
+  group: fix-queue46
+  cancel-in-progress: false
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    env:
+      QUEUE_FILE: engagement-queue/index.html
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Restore clean page from Batch 44 apply commit
+        run: git show d9c235b3a561cb226705ebf93a93d3129e1f93c5:engagement-queue/index.html > engagement-queue/index.html
+      - name: Reapply all queued batches with hardened script
+        run: python3 engagement-queue/apply_batch.py
+      - name: Commit and push
+        run: |
+          git config user.name "Fo"
+          git config user.email "fo@wajo.ai"
+          git add engagement-queue/index.html
+          git rm -f engagement-queue/fix-46.marker
+          git commit -m "Repair queue page: restore clean base (d9c235b) and reapply all batches with hardened script"
+          git push
