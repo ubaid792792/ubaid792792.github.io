@@ -1580,6 +1580,77 @@
   </div>
 </div>
 
+
+
+<div data-id="x-999999999999999999991" data-patch="completed-sort-v1" style="display:none"><script>(function () {
+  if (window.__completedSortLoaded) return;
+  window.__completedSortLoaded = true;
+  function doneMap() {
+    try { return JSON.parse(localStorage.getItem("wajo-eng-queue-done-v1") || "{}"); } catch (e) { return {}; }
+  }
+  function tsOf(map, id) {
+    var d = map[id];
+    if (typeof d === "number") return d;
+    if (d === true) return 0;
+    return -1;
+  }
+  var busy = false;
+  function sortCompleted() {
+    var list = document.getElementById("list");
+    var tab = document.getElementById("tab-completed");
+    if (!list || !tab || !tab.classList.contains("active")) return;
+    var kids = Array.prototype.slice.call(list.children);
+    var items = kids.filter(function (k) { return k.classList && k.classList.contains("item"); });
+    if (items.length < 2) return;
+    var map = doneMap();
+    var pos = {};
+    items.forEach(function (it, i) { pos[it.getAttribute("data-id")] = i; });
+    var groups = {};
+    var gOrder = [];
+    items.forEach(function (it) {
+      var b = it.getAttribute("data-batch") || "";
+      if (!(b in groups)) {
+        groups[b] = { label: it.getAttribute("data-batch-label") || b, items: [], max: -2 };
+        gOrder.push(b);
+      }
+      var t = tsOf(map, it.getAttribute("data-id"));
+      groups[b].items.push({ el: it, ts: t, i: pos[it.getAttribute("data-id")] });
+      if (t > groups[b].max) groups[b].max = t;
+    });
+    gOrder.sort(function (a, b) { return groups[b].max - groups[a].max; });
+    var desired = [];
+    gOrder.forEach(function (b) {
+      var g = groups[b];
+      g.items.sort(function (x, y) { return (y.ts - x.ts) || (x.i - y.i); });
+      g.items.forEach(function (o) { desired.push(o.el.getAttribute("data-id")); });
+    });
+    var current = items.map(function (it) { return it.getAttribute("data-id"); });
+    if (current.join("|") === desired.join("|")) return;
+    busy = true;
+    while (list.firstChild) list.removeChild(list.firstChild);
+    gOrder.forEach(function (b) {
+      var g = groups[b];
+      var h = document.createElement("div");
+      h.className = "batch-head";
+      h.innerHTML = g.label;
+      list.appendChild(h);
+      g.items.forEach(function (o) { list.appendChild(o.el); });
+    });
+    setTimeout(function () { busy = false; }, 80);
+  }
+  var list = document.getElementById("list");
+  if (list) {
+    new MutationObserver(function (muts) {
+      if (busy) return;
+      var hit = muts.some(function (m) {
+        return m.target === list && Array.prototype.some.call(m.addedNodes, function (n) { return n.nodeType === 1; });
+      });
+      if (hit) sortCompleted();
+    }).observe(list, { childList: true, subtree: true });
+  }
+  sortCompleted();
+})();</script></div>
+
 </div>
 <script>
 (function () {
