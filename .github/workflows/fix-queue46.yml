@@ -17,15 +17,26 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Restore clean page from Batch 44 apply commit
-        run: git show d9c235b3a561cb226705ebf93a93d3129e1f93c5:engagement-queue/index.html > engagement-queue/index.html
-      - name: Reapply all queued batches with hardened script
-        run: python3 engagement-queue/apply_batch.py
+      - name: Restore clean page from Batch 45 commit (good structure, all cards inside #store)
+        run: git show 9192ac75:engagement-queue/index.html > engagement-queue/index.html
+      - name: Apply batch 46 cards and re-apply trimmed batch 45 cards
+        run: |
+          mkdir -p /tmp/bq
+          mv engagement-queue/batch-*.json /tmp/bq/
+          cp /tmp/bq/batch-45.json /tmp/bq/batch-46.json engagement-queue/
+          python3 engagement-queue/apply_batch.py
+      - name: Normalize LinkedIn chip class to the styled .chip-li
+        run: |
+          python3 - <<'PY'
+          p = open('engagement-queue/index.html', encoding='utf-8', newline='').read()
+          p = p.replace('class="chip chip-linkedin"', 'class="chip chip-li"')
+          open('engagement-queue/index.html', 'w', encoding='utf-8', newline='').write(p)
+          PY
       - name: Commit and push
         run: |
           git config user.name "Fo"
           git config user.email "fo@wajo.ai"
           git add engagement-queue/index.html
           git rm -f engagement-queue/fix-46.marker
-          git commit -m "Repair queue page: restore clean base (d9c235b) and reapply all batches with hardened script"
+          git commit -m "Repair queue page: restore good base (9192ac75), apply batch 46, normalize chips"
           git push
