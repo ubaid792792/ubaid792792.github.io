@@ -1,1 +1,0 @@
-Repair trigger: restore clean base d9c235b3a561cb226705ebf93a93d3129e1f93c5 and reapply all queued batches with the hardened apply_batch.py. Batch 46 cards were inserted inside script 2 by the old script; this rebuilds the page cleanly.
